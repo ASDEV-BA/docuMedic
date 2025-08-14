@@ -1,24 +1,24 @@
-# MedXpert Backend (FastAPI)
+# DocuMedic Backend (FastAPI)
 
 ## 📌 Overview
-MedXpert Backend is the core API server for the MedXpert application, built using **FastAPI**. It enables users to upload medical reports in **PDF or image format**, processes them using **OCR and AI models**, and provides a detailed summary along with **abnormality detection**. Additionally, it features a **chatbot** that can answer user queries based on the medical report data. This backend is designed to be **fast, scalable, and secure**, leveraging modern cloud technologies like **Google Cloud Run** for seamless deployment.
+DocuMedic Backend is the core API server for the DocuMedic application, built using **FastAPI**. It enables users to upload medical reports in **PDF or image format**, processes them using **OCR and AI models**, and provides a detailed summary along with **abnormality detection**. Additionally, it features a **chatbot** that can answer user queries based on the medical report data. This backend is designed to be **fast, scalable, and secure**, leveraging modern cloud technologies like **Google Cloud Run** for seamless deployment.
 
 This project aims to make medical reports more understandable by extracting key health indicators and explaining them in simpler terms using **AI-powered natural language processing**.
 
 ---
 
-## 🏥 Problem Statement & Why MedXpert is Useful
+## 🏥 Problem Statement & Why DocuMedic is Useful
 ### **The Challenge:**
 Understanding medical reports can be challenging for non-medical professionals. Many patients struggle to interpret complex test results, abnormal values, and medical terminology. Additionally, doctors often have limited time to explain reports in detail, leaving patients uncertain about their health conditions.
 
-### **How MedXpert Solves This Problem:**
+### **How DocuMedic Solves This Problem:**
 ✅ **Extracts Medical Data:** Automatically extracts text from PDF and image-based reports using **OCR (Tesseract, pdfplumber)**.  
 ✅ **Summarizes Reports:** Converts complex medical language into **simplified, understandable summaries** using **AI (OpenAI GPT-3.5)**.  
 ✅ **Detects Abnormalities:** Identifies abnormal values and highlights potential health concerns using **AI-driven analysis**.  
 ✅ **Provides AI-Powered Chatbot:** Allows users to ask questions about their medical reports and get **instant explanations** using **LLM-based responses**.  
 ✅ **Improves Accessibility:** Enables easy understanding of health reports, empowering patients to make **informed medical decisions**.  
 
-With MedXpert, users can confidently **analyze their reports, detect potential health risks, and seek appropriate medical consultations faster.**
+With DocuMedic, users can confidently **analyze their reports, detect potential health risks, and seek appropriate medical consultations faster.**
 
 ---
 
@@ -54,14 +54,14 @@ With MedXpert, users can confidently **analyze their reports, detect potential h
   from fastapi.openapi.utils import get_openapi
   @app.get("/openapi.json")
   async def get_open_api_endpoint():
-      return get_openapi(title="MedXpert API", version="1.0.0", routes=app.routes)
+      return get_openapi(title="DocuMedic API", version="1.0.0", routes=app.routes)
   ```
 
 ---
 
 ## 📂 Project Structure
 ```
-MedXpert-Backend-FastAPI/
+DocuMedic-Backend-FastAPI/
 │── api/                            # API Endpoint
 │   │── abnormality_checker.py      # Detects medical abnormalities in reports
 │   │── chatbot.py                  # AI Chatbot for medical queries
@@ -84,8 +84,8 @@ MedXpert-Backend-FastAPI/
 ### 1️⃣ Clone the Repository
 First, clone the project repository from GitHub. This will download all necessary files to your local machine.
 ```bash
-git clone https://github.com/JaspreetSingh-exe/MedXpert-Backend-FastAPI.git
-cd MedXpert-Backend-FastAPI
+git clone https://github.com/JaspreetSingh-exe/DocuMedic-Backend-FastAPI.git
+cd DocuMedic-Backend-FastAPI
 ```
 
 ### 2️⃣ Create and Activate a Virtual Environment
@@ -133,7 +133,7 @@ The `--reload` flag ensures that the server automatically updates when code chan
 ---
 
 ## 🚀 Deploying with Docker & Google Cloud Run
-To deploy the **MedXpert Backend** using **Docker** and **Google Cloud Run**, follow these steps:
+To deploy the **DocuMedic Backend** using **Docker** and **Google Cloud Run**, follow these steps:
 
 ### **1️⃣ Create a Dockerfile**
 Create a `Dockerfile` in the root directory and add the following content:
@@ -159,12 +159,12 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 
 ### **2️⃣ Build & Tag the Docker Image**
 ```bash
-docker build -t medxpert-backend .
+docker build -t documedic-backend .
 ```
 
 ### **3️⃣ Test the Container Locally**
 ```bash
-docker run -p 8080:8080 medxpert-backend
+docker run -p 8080:8080 documedic-backend
 ```
 Check `http://localhost:8080/docs` to confirm the API is working.
 
@@ -173,15 +173,15 @@ Check `http://localhost:8080/docs` to confirm the API is working.
 gcloud auth login
 gcloud config set project YOUR_PROJECT_ID
 
-docker tag medxpert-backend gcr.io/YOUR_PROJECT_ID/medxpert-backend
+docker tag documedic-backend gcr.io/YOUR_PROJECT_ID/documedic-backend
 
-docker push gcr.io/YOUR_PROJECT_ID/medxpert-backend
+docker push gcr.io/YOUR_PROJECT_ID/documedic-backend
 ```
 
 ### **5️⃣ Deploy to Google Cloud Run**
 ```bash
-gcloud run deploy medxpert-backend \
-  --image=gcr.io/YOUR_PROJECT_ID/medxpert-backend \
+gcloud run deploy documedic-backend \
+  --image=gcr.io/YOUR_PROJECT_ID/documedic-backend \
   --platform=managed \
   --region=us-central1 \
   --allow-unauthenticated
@@ -295,14 +295,14 @@ This API follows **RESTful error handling** principles, ensuring clear and meani
 - **Using Google Cloud AI and AWS SageMaker:** Future enhancements will leverage **cloud-based AI models** to scale medical report analysis for larger datasets.
 - **Serverless Processing:** Auto-scaling infrastructure using **Google Cloud Run and AWS Lambda**.
 
-These improvements will help MedXpert evolve into a **comprehensive AI-powered medical assistant** for both patients and healthcare providers. 🚀
+These improvements will help DocuMedic evolve into a **comprehensive AI-powered medical assistant** for both patients and healthcare providers. 🚀
  
 ---   
 
 
 ## 📂 Frontend Integration
 
-The MedXpert Android app acts as the user interface for interacting with the MedXpert Backend API. It handles user inputs, file uploads, and presents the backend-processed data in a clean, user-friendly way.
+The DocuMedic Android app acts as the user interface for interacting with the DocuMedic Backend API. It handles user inputs, file uploads, and presents the backend-processed data in a clean, user-friendly way.
 
 
 ### 🚀 How the Frontend Uses the Backend:
@@ -324,21 +324,21 @@ The MedXpert Android app acts as the user interface for interacting with the Med
 
 
 ### 🔗 FrontEnd Repository  
-*This repository contains the complete frontend code for the MedXpert Android application along with the APK for direct download.*    
-👉 [MedXpert-FrontEnd Repository](https://github.com/JaspreetSingh-exe/MedXpert-FrontEnd)
+*This repository contains the complete frontend code for the DocuMedic Android application along with the APK for direct download.*    
+👉 [DocuMedic-FrontEnd Repository](https://github.com/JaspreetSingh-exe/DocuMedic-FrontEnd)
 
 ---  
 
 
 ## 🤝 Open for Contributions
-We welcome contributions from developers, AI researchers, and medical professionals to enhance the MedXpert Backend! If you would like to contribute, here’s how you can help:
+We welcome contributions from developers, AI researchers, and medical professionals to enhance the DocuMedic Backend! If you would like to contribute, here’s how you can help:
 
 ### **How to Contribute**
 1. **Fork the Repository**: Click on the "Fork" button at the top right of this repository.
 2. **Clone Your Fork**: Clone the repository to your local machine.
    ```bash
-   git clone https://github.com/JaspreetSingh-exe/MedXpert-Backend-FastAPI.git
-   cd MedXpert-Backend-FastAPI
+   git clone https://github.com/JaspreetSingh-exe/DocuMedic-Backend-FastAPI.git
+   cd DocuMedic-Backend-FastAPI
    ```
 3. **Create a New Branch**: Make sure to create a new branch for your changes.
    ```bash
@@ -366,7 +366,7 @@ Here are some areas where you can contribute:
 - Enhance **OCR accuracy** for extracting structured medical data.
 - Add **multi-language support** for wider accessibility.
 
-Join me in making **MedXpert a powerful and intelligent AI-based medical report analyzer**! 🚀
+Join me in making **DocuMedic a powerful and intelligent AI-based medical report analyzer**! 🚀
 
 ---
 
@@ -378,9 +378,67 @@ For any queries reach out at `jaspreetsingh01110@gmail.com`
 
 ## 📜 License
 This project is licensed under the **Apache License 2.0**. See `LICENSE` for details.     
-   
----   
 
+---
+
+## 🖥️ Streamlit Web Frontend
+
+This repository now includes a professional Streamlit web frontend for the DocuMedic application!
+
+### 🚀 Quick Start with Streamlit Frontend
+
+1. **Install Dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **Set Environment Variables**
+   Create a `.env` file:
+   ```env
+   API_BASE_URL=http://localhost:8080
+   OPENAI_API_KEY=your_openai_api_key_here
+   ```
+
+3. **Start the Application**
+   ```bash
+   # Option 1: Start both backend and frontend
+   python start_app.py
+   
+   # Option 2: Start frontend only (if backend is already running)
+   streamlit run frontend.py
+   ```
+
+4. **Access the Application**
+   - Frontend: http://localhost:8501
+   - Backend API: http://localhost:8080
+   - API Docs: http://localhost:8080/docs
+
+### 🎯 Frontend Features
+
+- **📄 File Upload**: Drag-and-drop interface for PDF and image files
+- **📊 Report Analysis**: Professional display of AI-generated summaries
+- **⚠️ Abnormality Detection**: Highlighted display of medical abnormalities
+- **💬 Medical Chatbot**: Interactive AI assistant for medical queries
+- **🔒 Session Management**: Secure state management and error handling
+- **📱 Responsive Design**: Works on desktop and mobile devices
+
+### 📁 Frontend Files
+
+- `frontend.py` - Main Streamlit application
+- `config.py` - Configuration settings
+- `start_app.py` - Startup script for both services
+- `test_api.py` - API connectivity testing
+- `FRONTEND_README.md` - Detailed frontend documentation
+
+### 🧪 Testing
+
+Test the API connectivity:
+```bash
+python test_api.py
+```
+
+---
+   
 > ⭐ Don't forget to **star** this repo if you like the project!
 
 

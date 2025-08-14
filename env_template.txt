@@ -1,0 +1,14 @@
+# DocuMedic Configuration
+# Copy this file to .env and update with your actual values
+
+# API Configuration
+API_BASE_URL=http://localhost:8080
+
+# OpenAI Configuration (Required for AI features)
+OPENAI_API_KEY=your_openai_api_key_here
+
+# Optional: Custom port for backend
+# PORT=8080
+
+# Optional: Custom port for frontend
+# STREAMLIT_SERVER_PORT=8501

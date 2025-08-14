@@ -1,17 +1,13 @@
 import re
 import json
 import os
-from langchain_openai import ChatOpenAI
+from api.hf_client import generate_text as hf_generate
 from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
 
-# Load OpenAI API Key securely
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-
-# Initialize OpenAI Model (GPT-3.5)
-llm = ChatOpenAI(name="gpt-3.5-turbo", api_key=OPENAI_API_KEY)
+# OpenAI removed; we use BioMistral exclusively
 
 def extract_medical_values(text):
     """
@@ -78,12 +74,10 @@ def detect_abnormalities_llm(text):
     }}
     """
 
-    # Query GPT-3.5 for abnormalities
+    # Query BioMistral on HF
     try:
-        response = llm.invoke(prompt).content  # Use .content to extract response
-        parsed_response = json.loads(response)  # Ensure JSON response
-
-        return parsed_response  # Return proper JSON
-
+        response = hf_generate(prompt, max_new_tokens=400)
+        parsed_response = json.loads(response)
+        return parsed_response
     except Exception as e:
         return {"error": f"LLM analysis failed: {str(e)}"}
